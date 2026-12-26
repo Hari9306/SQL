@@ -1,0 +1,66 @@
+-- DDL COMMANDS
+-- DATA DEFINITION LANGUAGE
+-- To make changes at the structure level
+-- Short cut: CARD-T
+-- CREATE, ALTER, RENAME, DROP, TRUNCATE
+
+-- 1. CREATE
+-- To create an object in the database
+-- CREATE TABLE table_name (col1 datatype1, col2 datatype2, ...);
+CREATE TABLE employee (
+    id INT,
+    name VARCHAR(50),
+    email VARCHAR(30)
+);
+
+-- 2. ALTER
+-- To change the structure of an existing table
+-- i.   ALTER + ADD
+-- ii.  ALTER + MODIFY
+-- iii. ALTER + RENAME
+-- iv.  ALTER + DROP
+
+-- 2.i ADD
+-- To add one new column
+-- ALTER TABLE table_name ADD new_col_name datatype;
+ALTER TABLE employee ADD gender VARCHAR(7);
+
+-- To add multiple new columns
+-- ALTER TABLE table_name ADD (col1 datatype1, col2 datatype2);
+ALTER TABLE employee ADD (exp INT, salary DECIMAL(8,2));
+
+-- 2.ii MODIFY
+-- To change the data type or size of a column
+-- ALTER TABLE table_name MODIFY col_name new_datatype;
+ALTER TABLE employee MODIFY gender VARCHAR(13);
+
+-- To modify multiple columns
+-- ALTER TABLE table_name MODIFY col1 datatype1, MODIFY col2 datatype2;
+ALTER TABLE employee
+    MODIFY name VARCHAR(40),
+    MODIFY salary DECIMAL(9,2);
+
+-- 2.iii RENAME COLUMN (MySQL 8.0 and above)
+-- To change the name of a column
+-- ALTER TABLE table_name RENAME COLUMN old_name TO new_name;
+ALTER TABLE employee RENAME COLUMN email TO mail_id;
+
+-- 2.iv DROP COLUMN
+-- To remove an entire column and its data
+-- ALTER TABLE table_name DROP COLUMN col_name;
+ALTER TABLE employee DROP COLUMN exp;
+
+-- 3. RENAME
+-- To change the name of a table
+-- RENAME TABLE old_name TO new_name;
+RENAME TABLE employee TO emp_data;
+
+-- 4. TRUNCATE
+-- To erase all the data in a table but keep its structure
+-- TRUNCATE TABLE table_name;
+TRUNCATE TABLE emp_data;
+
+-- 5. DROP
+-- To delete the entire table (structure and data)
+-- DROP TABLE table_name;
+DROP TABLE emp_data;
